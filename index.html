@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0C0F">
+<title>如果你成了反派，会是哪一种？｜24题反派人格绝密档案</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230D0C0F'/%3E%3Crect x='6' y='6' width='52' height='52' rx='6' fill='none' stroke='%23D4AF6A' stroke-width='2'/%3E%3Cpath d='M32 14L46 32L32 50L18 32Z' fill='%23C82838'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23D4AF6A'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0D0C0F;
+  --bg-elev:#16141A;
+  --card:#1B1820;
+  --card-2:#231F2A;
+  --ink:#F3EDE2;
+  --sub:#B8AFA0;
+  --muted:#7D7468;
+  --line:rgba(212,175,106,.18);
+  --line-strong:rgba(212,175,106,.38);
+  --red:#C82838;
+  --red-bright:#E83B4C;
+  --red-soft:rgba(200,40,56,.14);
+  --gold:#D4AF6A;
+  --gold-soft:rgba(212,175,106,.13);
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:"SF Mono","Menlo","Consolas",monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200,40,56,.18), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(212,175,106,.09), transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.7;
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:none}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+[hidden]{display:none !important}
+
+/* 顶部进度条 */
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:3px;z-index:30;
+  background:rgba(255,255,255,.06);opacity:0;transition:opacity .25s ease;
+}
+.topbar i{
+  display:block;height:100%;width:0;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  transition:width .35s cubic-bezier(.22,.61,.36,1);
+}
+body.playing .topbar{opacity:1}
+
+.wrap{
+  max-width:500px;margin:0 auto;padding:18px 16px 64px;min-height:100vh;
+  display:flex;flex-direction:column;
+}
+
+/* 通用档案卡容器 */
+.dossier{
+  position:relative;
+  background:linear-gradient(180deg, rgba(35,31,42,.92) 0%, rgba(22,20,26,.98) 100%);
+  border:1px solid var(--line-strong);
+  border-radius:14px;
+  padding:22px 20px 24px;
+  box-shadow:0 28px 70px -24px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.06);
+  overflow:hidden;
+}
+.dossier::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--red) 0%,var(--red) 32%,var(--gold) 32%,var(--gold) 100%);
+}
+.corner-mark{
+  position:absolute;top:14px;right:16px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  color:var(--red-bright);border:1px solid rgba(232,59,76,.45);
+  padding:2px 7px;border-radius:3px;transform:rotate(2deg);
+  background:rgba(200,40,56,.08);
+}
+
+.meta-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);
+  padding-bottom:13px;border-bottom:1px solid var(--line);
+}
+.meta-dot{display:inline-flex;align-items:center;gap:6px;color:var(--gold)}
+.meta-dot::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--red-bright);box-shadow:0 0 8px var(--red-bright);
+}
+
+/* ================= 首屏 ================= */
+.cover-hero{padding:24px 0 18px}
+.eyebrow{
+  font-size:11px;letter-spacing:.26em;color:var(--gold);text-transform:uppercase;
+  margin-bottom:10px;
+}
+.cover-title{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(30px,8.6vw,40px);line-height:1.22;letter-spacing:.03em;
+  color:var(--ink);
+}
+.cover-title em{
+  font-style:normal;
+  background:linear-gradient(120deg,#FF5868 0%,#D4AF6A 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.cover-sub{
+  margin-top:14px;font-size:14.5px;line-height:1.8;color:var(--sub);
+}
+
+.spec-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin:20px 0;
+}
+.spec-cell{padding:12px 4px;text-align:center}
+.spec-cell + .spec-cell{border-left:1px solid var(--line)}
+.spec-val{
+  font-family:var(--serif);font-size:20px;font-weight:700;color:var(--gold);line-height:1.25;
+}
+.spec-val.red{color:var(--red-bright)}
+.spec-lab{margin-top:3px;font-size:11px;color:var(--muted)}
+
+.archetype-preview{
+  display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px;
+}
+.chip{
+  font-size:12px;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--sub);
+}
+.chip.ssr{
+  border-color:rgba(212,175,106,.5);color:var(--gold);background:var(--gold-soft);
+}
+
+.btn-primary{
+  width:100%;padding:15px 18px;border-radius:10px;
+  background:linear-gradient(135deg,#C82838 0%,#9A1B28 100%);
+  color:#FFF8EE;font-size:16px;font-weight:600;letter-spacing:.08em;
+  box-shadow:0 10px 28px -8px rgba(200,40,56,.65), inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn-primary:active{transform:scale(.98)}
+.btn-ghost{
+  width:100%;padding:12px 16px;border-radius:10px;margin-top:10px;
+  border:1px solid var(--line-strong);color:var(--gold);font-size:14px;font-weight:500;
+  background:rgba(212,175,106,.05);
+}
+.btn-ghost:active{background:rgba(212,175,106,.12)}
+
+.cover-note{
+  margin-top:14px;text-align:center;font-size:12px;color:var(--muted);
+}
+
+/* ================= 答题页 ================= */
+.q-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:16px;font-family:var(--mono);font-size:12px;color:var(--muted);
+}
+.q-index{color:var(--gold);font-size:14px;font-weight:600}
+.q-chapter{
+  font-family:var(--sans);font-size:11px;padding:3px 9px;border-radius:999px;
+  background:var(--red-soft);color:#FF7D8A;border:1px solid rgba(200,40,56,.3);
+}
+.q-card{animation:fadeUp .28s ease}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.q-scene{
+  font-size:12px;color:var(--gold);letter-spacing:.1em;margin-bottom:8px;
+}
+.q-text{
+  font-family:var(--serif);font-size:20px;line-height:1.5;font-weight:700;
+  color:var(--ink);margin-bottom:20px;
+}
+.options{display:flex;flex-direction:column;gap:11px}
+.opt{
+  text-align:left;padding:14px 15px;border-radius:10px;
+  border:1px solid var(--line);background:rgba(255,255,255,.025);
+  display:flex;align-items:flex-start;gap:11px;
+  transition:all .18s ease;
+}
+.opt:hover{border-color:var(--line-strong);background:rgba(212,175,106,.06)}
+.opt.selected{
+  border-color:var(--red-bright);background:rgba(200,40,56,.16);
+  box-shadow:0 0 0 1px rgba(232,59,76,.35);
+}
+.opt-key{
+  flex:none;width:24px;height:24px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:12px;font-weight:600;
+  border:1px solid var(--line-strong);color:var(--gold);margin-top:1px;
+}
+.opt.selected .opt-key{
+  background:var(--red-bright);border-color:var(--red-bright);color:#fff;
+}
+.opt-txt{font-size:14.5px;line-height:1.55;color:var(--ink)}
+
+.q-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:20px;padding-top:14px;border-top:1px solid var(--line);
+}
+.btn-back{
+  font-size:13px;color:var(--sub);padding:6px 10px;border-radius:6px;
+}
+.btn-back:disabled{opacity:.3;cursor:not-allowed}
+.q-hint{font-size:12px;color:var(--muted)}
+
+/* ================= 加载分析过渡 ================= */
+.loading-box{
+  text-align:center;padding:56px 20px;
+}
+.sigil{
+  width:72px;height:72px;margin:0 auto 22px;position:relative;
+}
+.sigil::before,.sigil::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:2px solid transparent;
+}
+.sigil::before{
+  border-top-color:var(--red-bright);border-right-color:var(--gold);
+  animation:spin 1.1s linear infinite;
+}
+.sigil::after{
+  inset:10px;border-bottom-color:var(--gold);border-left-color:var(--red);
+  animation:spin 1.6s linear infinite reverse;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-title{font-family:var(--serif);font-size:20px;color:var(--ink);margin-bottom:8px}
+.loading-sub{font-size:13px;color:var(--muted)}
+
+/* ================= 结果页 ================= */
+.res-badge-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:14px;
+}
+.res-code{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);
+}
+.rarity-pill{
+  font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;
+  background:var(--red-soft);color:#FF7D8A;border:1px solid rgba(232,59,76,.4);
+}
+.rarity-pill.ssr{
+  background:linear-gradient(135deg,rgba(212,175,106,.28),rgba(200,40,56,.25));
+  color:#FFE3A3;border-color:var(--gold);
+}
+
+.res-hero{text-align:center;padding:12px 0 18px;border-bottom:1px solid var(--line)}
+.res-en{
+  font-family:var(--mono);font-size:11px;letter-spacing:.26em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:6px;
+}
+.res-name{
+  font-family:var(--serif);font-size:clamp(32px,9vw,40px);font-weight:700;
+  letter-spacing:.06em;line-height:1.2;
+  background:linear-gradient(180deg,#FFF8EB 0%,#E5C687 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.res-tagline{
+  margin-top:10px;font-size:15px;color:#FF9AA4;font-weight:500;
+}
+.res-tags{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px;
+}
+.res-tag{
+  font-size:12px;padding:3px 11px;border-radius:999px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--sub);
+}
+
+.res-quote{
+  margin:18px 0;padding:14px 16px;border-left:3px solid var(--red-bright);
+  background:rgba(200,40,56,.08);border-radius:0 8px 8px 0;
+  font-family:var(--serif);font-size:15px;line-height:1.7;color:var(--ink);
+}
+
+/* 雷达图 + 维度条 */
+.section-hd{
+  display:flex;align-items:center;gap:8px;margin:22px 0 12px;
+  font-family:var(--serif);font-size:16px;font-weight:700;color:var(--gold);
+}
+.section-hd::before{
+  content:"";width:4px;height:15px;border-radius:2px;background:var(--red-bright);
+}
+.radar-wrap{
+  display:flex;justify-content:center;padding:6px 0 10px;
+}
+.radar-wrap svg{width:100%;max-width:300px;height:auto;overflow:visible}
+
+.dim-list{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.dim-row{display:grid;grid-template-columns:72px 1fr 38px;align-items:center;gap:10px;font-size:12.5px}
+.dim-name{color:var(--sub)}
+.dim-bar{height:7px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.dim-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--gold))}
+.dim-val{text-align:right;font-family:var(--mono);color:var(--gold);font-size:12px}
+
+.analysis-block{
+  margin-top:12px;padding:14px 15px;border-radius:10px;
+  background:rgba(255,255,255,.025);border:1px solid var(--line);
+}
+.analysis-label{
+  font-size:12px;font-weight:600;color:var(--red-bright);letter-spacing:.08em;
+  margin-bottom:5px;
+}
+.analysis-text{font-size:14px;line-height:1.75;color:var(--sub)}
+
+.pair-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;
+}
+.pair-card{
+  padding:12px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(212,175,106,.04);
+}
+.pair-k{font-size:11px;color:var(--muted);margin-bottom:4px}
+.pair-v{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold)}
+.pair-d{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.5}
+
+.action-stack{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-sub{
+  padding:12px;border-radius:10px;border:1px solid var(--line-strong);
+  background:rgba(255,255,255,.03);color:var(--ink);font-size:13.5px;
+}
+
+/* ================= 弹窗（海报 & 图鉴） ================= */
+.modal{
+  position:fixed;inset:0;z-index:50;
+  background:rgba(6,5,8,.84);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.modal-box{
+  width:100%;max-width:420px;max-height:88vh;overflow-y:auto;
+  background:var(--card);border:1px solid var(--line-strong);border-radius:14px;
+  padding:18px;position:relative;
+}
+.modal-hd{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line);
+}
+.modal-title{font-family:var(--serif);font-size:17px;color:var(--gold)}
+.modal-close{font-size:22px;color:var(--muted);padding:0 6px;line-height:1}
+.poster-img{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+.poster-tip{text-align:center;font-size:12px;color:var(--sub);margin:10px 0 12px}
+
+.dex-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.dex-item{
+  padding:11px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(255,255,255,.02);
+}
+.dex-item.mine{border-color:var(--red-bright);background:rgba(200,40,56,.12)}
+.dex-item.ssr{border-color:rgba(212,175,106,.5)}
+.dex-name{font-family:var(--serif);font-size:14.5px;font-weight:700;color:var(--ink)}
+.dex-tag{font-size:11px;color:var(--gold);margin-top:2px}
+.dex-desc{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:80;
+  background:rgba(27,24,32,.96);border:1px solid var(--gold);color:var(--ink);
+  padding:9px 18px;border-radius:999px;font-size:13px;
+  box-shadow:0 12px 30px rgba(0,0,0,.6);
+}
+</style>
+</head>
+<body>
+<div class="topbar"><i id="topProgress"></i></div>
+
+<main class="wrap">
+  <!-- 首屏 -->
+  <section id="viewCover" class="dossier">
+    <span class="corner-mark">TOP SECRET</span>
+    <div class="meta-bar">
+      <span class="meta-dot">DARK ARCHETYPE LAB</span>
+      <span>FILE NO. V-24</span>
+    </div>
+
+    <div class="cover-hero">
+      <div class="eyebrow">VILLAIN PERSONALITY ASSESSMENT</div>
+      <h1 class="cover-title">如果你成了<em>反派</em>，<br>会是哪一种？</h1>
+      <p class="cover-sub">
+        每个人温和克制的外壳下，都藏着一套没被启动过的暗黑剧本。24 道高能情景博弈，撕掉客套滤镜，测出你灵魂深处的反派原型、黑化底线与隐藏稀有款。
+      </p>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec-cell">
+        <div class="spec-val">24 题</div>
+        <div class="spec-lab">沉浸情景博弈</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-val red">8 + 4 款</div>
+        <div class="spec-lab">含 4 大 SSR 隐藏款</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-val">6 维度</div>
+        <div class="spec-lab">暗黑雷达 + 专属海报</div>
+      </div>
+    </div>
+
+    <div class="archetype-preview">
+      <span class="chip">幕后棋手</span>
+      <span class="chip">疯批美人</span>
+      <span class="chip">血色复仇者</span>
+      <span class="chip">铁腕野心家</span>
+      <span class="chip">护短魔头</span>
+      <span class="chip">冷面判官</span>
+      <span class="chip">笑面狐狸</span>
+      <span class="chip">堕落救世主</span>
+      <span class="chip ssr">✦ 4大隐藏稀有档案</span>
+    </div>
+
+    <button class="btn-primary" id="btnStart">开启绝密档案测验</button>
+    <button class="btn-ghost" id="btnOpenDexCover">查看 12 种反派人格图鉴</button>
+    <p class="cover-note">约 2 分钟完成 · 凭第一直觉作答最准 · 测完可生成高清分享海报</p>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="viewQuiz" class="dossier" hidden>
+    <div class="q-header">
+      <span class="q-index" id="qIndex">01 / 24</span>
+      <span class="q-chapter" id="qChapter">第一幕 · 权力直觉</span>
+    </div>
+    <div class="q-card" id="qCard">
+      <div class="q-scene" id="qScene">SCENARIO 01</div>
+      <h2 class="q-text" id="qText"></h2>
+      <div class="options" id="qOptions"></div>
+    </div>
+    <div class="q-nav">
+      <button class="btn-back" id="btnPrev">← 上一题</button>
+      <span class="q-hint">凭第一反应选择，别装好人</span>
+    </div>
+  </section>
+
+  <!-- 加载过渡页 -->
+  <section id="viewLoading" class="dossier loading-box" hidden>
+    <div class="sigil"></div>
+    <h2 class="loading-title" id="loadTitle">正在解密你的暗黑人格档案…</h2>
+    <p class="loading-sub" id="loadSub">核算 6 维暗黑指数与隐藏款触发条件</p>
+  </section>
+
+  <!-- 结果页 -->
+  <section id="viewResult" class="dossier" hidden>
+    <div class="res-badge-row">
+      <span class="res-code" id="resCode">ARCHIVE #01</span>
+      <span class="rarity-pill" id="resRarity">稀有度 9.2%</span>
+    </div>
+
+    <div class="res-hero">
+      <div class="res-en" id="resEn">THE GRANDMASTER</div>
+      <h2 class="res-name" id="resName">幕后棋手</h2>
+      <p class="res-tagline" id="resTagline">你从不亲自下场脏手，却让所有棋子按你的剧本走完一生。</p>
+      <div class="res-tags" id="resTags"></div>
+    </div>
+
+    <blockquote class="res-quote" id="resQuote"></blockquote>
+
+    <h3 class="section-hd">六维暗黑底色雷达</h3>
+    <div class="radar-wrap" id="radarBox"></div>
+    <div class="dim-list" id="dimList"></div>
+
+    <h3 class="section-hd">反派人格深度解剖</h3>
+    <div class="analysis-block">
+      <div class="analysis-label">▸ 你的黑化底色</div>
+      <p class="analysis-text" id="resCore"></p>
+    </div>
+    <div class="analysis-block">
+      <div class="analysis-label">▸ 致命武器（别人最防不住你的一招）</div>
+      <p class="analysis-text" id="resWeapon"></p>
+    </div>
+    <div class="analysis-block">
+      <div class="analysis-label">▸ 彻底黑化的触发点</div>
+      <p class="analysis-text" id="resTrigger"></p>
+    </div>
+    <div class="analysis-block">
+      <div class="analysis-label">▸ 隐藏死穴（你唯一不设防的软肋）</div>
+      <p class="analysis-text" id="resWeakness"></p>
+    </div>
+
+    <h3 class="section-hd">宿命关系档案</h3>
+    <div class="pair-grid">
+      <div class="pair-card">
+        <div class="pair-k">最佳共犯 / 拍档</div>
+        <div class="pair-v" id="resAlly"></div>
+        <div class="pair-d" id="resAllyDesc"></div>
+      </div>
+      <div class="pair-card">
+        <div class="pair-k">命中宿敌 / 克星</div>
+        <div class="pair-v" id="resRival"></div>
+        <div class="pair-d" id="resRivalDesc"></div>
+      </div>
+    </div>
+
+    <div class="action-stack">
+      <button class="btn-primary" id="btnPoster">生成专属反派档案海报（可晒小红书）</button>
+      <div class="action-row">
+        <button class="btn-sub" id="btnOpenDexRes">查看 12 款图鉴</button>
+        <button class="btn-sub" id="btnRetest">重新测一次</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 海报弹窗 -->
+<div class="modal" id="posterModal" hidden>
+  <div class="modal-box">
+    <div class="modal-hd">
+      <span class="modal-title">你的专属反派档案卡</span>
+      <button class="modal-close" data-close="posterModal">×</button>
+    </div>
+    <img id="posterImg" class="poster-img" alt="反派人格海报">
+    <p class="poster-tip">手机端长按图片即可保存相册 · 电脑端可点击下方按钮下载</p>
+    <button class="btn-primary" id="btnDownloadPoster">下载高清海报图</button>
+  </div>
+</div>
+
+<!-- 图鉴弹窗 -->
+<div class="modal" id="dexModal" hidden>
+  <div class="modal-box">
+    <div class="modal-hd">
+      <span class="modal-title">12 种反派人格图鉴（含 4 隐藏款）</span>
+      <button class="modal-close" data-close="dexModal">×</button>
+    </div>
+    <div class="dex-grid" id="dexGrid"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+// 六大暗黑维度：
+// S: strategy(谋略城府)  C: chaos(疯批张力)  A: ambition(野心支配)
+// O: obsession(偏执执念) H: charm(魅惑伪装)  M: mercy(护短底线)
+const DIMS = [
+  { key:'S', label:'谋略城府' },
+  { key:'A', label:'野心支配' },
+  { key:'C', label:'疯批张力' },
+  { key:'O', label:'偏执执念' },
+  { key:'H', label:'魅惑伪装' },
+  { key:'M', label:'护短底线' }
+];
+
+const QUESTIONS = [
+  // 第一幕：权力直觉
+  {
+    chapter:'第一幕 · 权力直觉',
+    text:'你意外掌握了对手一个足以毁掉他前途的秘密，你的第一反应是？',
+    options:[
+      { t:'不动声色存好证据，等筹码价值翻十倍的那天再亮牌', d:{S:3,A:2} },
+      { t:'微笑着约他喝杯咖啡，让他自己猜我知道了多少', d:{H:3,C:2} },
+      { t:'直接掀桌公开，看他体面崩塌那一刻才最解气', d:{C:3,O:2} },
+      { t:'先看他有没有动到我的人，没越界就当一张保命底牌', d:{M:3,S:1} }
+    ]
+  },
+  {
+    chapter:'第一幕 · 权力直觉',
+    text:'如果醒来发现自己穿越进一部权谋剧，你最想拿到哪种开局？',
+    options:[
+      { t:'手握重兵却装病隐忍的摄政王，静待改朝换代', d:{A:3,S:2} },
+      { t:'表面人畜无害、实则掌控全城情报网的茶楼老板', d:{H:3,S:2} },
+      { t:'被所有人轻视的弃子，亲手把整个皇室拉下神坛', d:{O:3,C:2} },
+      { t:'只守着一方领地的魔尊，谁敢犯界就屠谁满门', d:{M:3,A:2} }
+    ]
+  },
+  {
+    chapter:'第一幕 · 权力直觉',
+    text:'一场重要会议上，有人当众抢了你的功劳还暗讽你能力不足，你会？',
+    options:[
+      { t:'笑着鼓掌夸他总结得好，顺手提一个只有我能答出来的核心漏洞', d:{H:3,S:2} },
+      { t:'面无表情记进小本本，三个月内让他连位置都保不住', d:{O:3,A:2} },
+      { t:'当场微笑反杀，把原始记录甩上大屏，气氛越僵我越兴奋', d:{C:3,A:1} },
+      { t:'懒得跟跳梁小丑纠缠，直接越级找决策层谈新的盘子', d:{A:3,S:2} }
+    ]
+  },
+  {
+    chapter:'第一幕 · 权力直觉',
+    text:'你更认同下面哪一句“反派生存法则”？',
+    options:[
+      { t:'真正的赢家，从不让别人知道自己什么时候动了手', d:{S:3,H:2} },
+      { t:'规则是强者写给弱者看的，不够狠就别上牌桌', d:{A:3,C:1} },
+      { t:'世界从来不讲公平，所以我自己就是因果', d:{O:3,C:2} },
+      { t:'我不在乎全世界的死活，只在乎我划进圈里的那几个人', d:{M:3,O:1} }
+    ]
+  },
+  {
+    chapter:'第一幕 · 权力直觉',
+    text:'如果必须用一种东西换取绝对权力，你最愿意放弃什么？',
+    options:[
+      { t:'大众的好评与廉价的“好人”名声', d:{A:3,S:1} },
+      { t:'平庸安稳但毫无波澜的日常', d:{C:3,A:2} },
+      { t:'所有不需要的社交与无效温柔', d:{S:3,M:1} },
+      { t:'什么都不换，我既要权力，也要把珍视的人护在身后', d:{M:3,A:2} }
+    ]
+  },
+  {
+    chapter:'第一幕 · 权力直觉',
+    text:'有人花重金想收买你去背叛一个并不熟的盟友，你会怎么选？',
+    options:[
+      { t:'先假装答应套出幕后金主是谁，再两头吃满利益', d:{S:3,H:2} },
+      { t:'算清楚违约成本和长远收益，划算就干，不带情绪', d:{A:3,S:2} },
+      { t:'反手把聊天记录发给盟友，看两边狗咬狗才有趣', d:{C:3,H:1} },
+      { t:'只要签了协议就不毁约，我有自己的黑道契约精神', d:{M:3,O:1} }
+    ]
+  },
+
+  // 第二幕：情绪与复仇
+  {
+    chapter:'第二幕 · 情绪与复仇',
+    text:'曾经非常信任的人在背后捅了你一刀，你最有可能的做法是？',
+    options:[
+      { t:'彻底冷处理，但在他最需要救命稻草时亲自抽走梯子', d:{S:3,O:2} },
+      { t:'先温柔原谅让他放松警惕，再慢慢把欠我的连本带利讨回来', d:{H:3,O:2} },
+      { t:'当场撕破脸，哪怕伤敌一千自损八百也要让他长记性', d:{C:3,O:2} },
+      { t:'直接拉黑断绝关系，用绝对的阶层碾压让他余生仰望我', d:{A:3,M:1} }
+    ]
+  },
+  {
+    chapter:'第二幕 · 情绪与复仇',
+    text:'当你极度愤怒到了临界点，外人眼中的你是什么状态？',
+    options:[
+      { t:'反而异常冷静，语速变慢，眼神冷得像在看死物', d:{S:3,A:2} },
+      { t:'嘴角甚至挂着笑，说出的每句话都精准往人肺管子上扎', d:{C:3,H:2} },
+      { t:'一言不发直接进入清算模式，脑子里已经在排复仇时间表', d:{O:3,S:2} },
+      { t:'气场瞬间压迫感拉满，周围人连大气都不敢喘', d:{A:3,M:2} }
+    ]
+  },
+  {
+    chapter:'第二幕 · 情绪与复仇',
+    text:'别人说你“太记仇、不够大度”，你心里的真实 OS 是？',
+    options:[
+      { t:'未经他人苦，少来劝我大度，账没算清凭什么翻篇', d:{O:3,C:1} },
+      { t:'笑死，我不记仇，我只是当场或挑个好日子报完而已', d:{C:3,H:1} },
+      { t:'情绪化才叫记仇，我这叫风险评估与精准止损', d:{S:3,A:1} },
+      { t:'表面点头说“你说得对”，心里已经把他归进不可信名单', d:{H:3,S:2} }
+    ]
+  },
+  {
+    chapter:'第二幕 · 情绪与复仇',
+    text:'深夜刷到讨厌的人翻车倒霉的消息，你的真实反应是？',
+    options:[
+      { t:'截图保存，顺手开一瓶好酒庆祝“天道好轮回”', d:{C:2,O:3} },
+      { t:'淡淡一笑，其实早就料到以他的蠢迟早有这一天', d:{S:3,A:1} },
+      { t:'顺手在评论区匿名递把火，让热度再飞一会儿', d:{H:2,C:3} },
+      { t:'看一眼就划走，手下败将不配占用我的注意力', d:{A:3,M:1} }
+    ]
+  },
+  {
+    chapter:'第二幕 · 情绪与复仇',
+    text:'如果世界末日只剩最后 24 小时，你最想干的一件事是？',
+    options:[
+      { t:'把这辈子最爱的人圈在身边，谁敢打扰就干掉谁', d:{M:3,O:2} },
+      { t:'找个最高的天台，放着交响乐看整座城市陷入疯狂', d:{C:3,S:1} },
+      { t:'立刻接管剩余物资分配，就算末日也要由我来定秩序', d:{A:3,S:2} },
+      { t:'优雅换上最贵的衣服，去见一个念念不忘的人做个了断', d:{H:2,O:3} }
+    ]
+  },
+  {
+    chapter:'第二幕 · 情绪与复仇',
+    text:'你觉得自己身上最危险、却很少被人察觉的特质是？',
+    options:[
+      { t:'极度理性，真要舍弃一个人时可以一秒抽离不回头', d:{S:3,A:2} },
+      { t:'共情力其实很强，所以我太知道怎么戳人最痛的地方', d:{H:3,C:2} },
+      { t:'骨子里的控制欲，越在意的东西越想牢牢攥在手里', d:{O:3,A:2} },
+      { t:'平常好说话，一旦踩到我的逆鳞就会彻底变成疯子', d:{M:3,C:2} }
+    ]
+  },
+
+  // 第三幕：人际与伪装
+  {
+    chapter:'第三幕 · 人际与伪装',
+    text:'进入一个全是陌生人的高端局，你通常会怎么快速站稳脚跟？',
+    options:[
+      { t:'先静静观察十分钟，摸清谁才是真正的话事人再精准破冰', d:{S:3,A:2} },
+      { t:'游刃有余地给足每个人情绪价值，让所有人都觉得我好相处', d:{H:3,S:1} },
+      { t:'自带神秘疏离感，等着被我气场吸引的人主动靠过来', d:{C:2,A:3} },
+      { t:'不刻意迎合，只挑看得顺眼的聊两句，聊不来直接离场', d:{M:3,C:1} }
+    ]
+  },
+  {
+    chapter:'第三幕 · 人际与伪装',
+    text:'当你发现有人在暗中试探你的底细，你会怎么陪他演？',
+    options:[
+      { t:'故意放一点真假掺半的破绽，看他背后到底站着谁', d:{S:3,H:2} },
+      { t:'装傻充愣扮猪吃老虎，让他以为自己拿捏住了我', d:{H:3,S:2} },
+      { t:'直接反客为主拆穿他，看他慌乱的表情实在太有趣了', d:{C:3,A:1} },
+      { t:'冷冷盯他三秒换个话题，用压迫感警告他适可而止', d:{A:3,M:1} }
+    ]
+  },
+  {
+    chapter:'第三幕 · 人际与伪装',
+    text:'朋友向你倾诉自己被渣男/恶人欺负了，你给的建议通常是？',
+    options:[
+      { t:'别哭了，把证据整理好，我帮你写一套让他社死的方案', d:{S:3,M:2} },
+      { t:'别冲动，先稳住他把钱和资源套回来，再一脚踹掉', d:{H:3,A:2} },
+      { t:'地址发我，今晚就去帮他长点记性，受这委屈干嘛', d:{M:3,C:2} },
+      { t:'吃一堑长一智，以后别把软肋交到蠢货手里', d:{A:2,O:2} }
+    ]
+  },
+  {
+    chapter:'第三幕 · 人际与伪装',
+    text:'在一段亲密关系里，最容易激发你“反派一面”的瞬间是？',
+    options:[
+      { t:'对方对我撒谎，还以为自己演技天衣无缝', d:{S:3,O:2} },
+      { t:'我给出偏爱，对方却觉得理所当然、开始敷衍试探', d:{O:3,M:2} },
+      { t:'对方试图道德绑架、用世俗规矩来驯化我', d:{C:3,A:2} },
+      { t:'外人敢欺负我护着的人，哪怕他自己想算了我都不答应', d:{M:3,C:2} }
+    ]
+  },
+  {
+    chapter:'第三幕 · 人际与伪装',
+    text:'别人眼中的你 vs 真实的你，最接近哪种反差？',
+    options:[
+      { t:'看着礼貌温和像小白兔，脑子里其实全在算利益和退路', d:{H:3,S:2} },
+      { t:'看着高冷不好惹，其实对自己认定的少数人极度护短', d:{M:3,A:1} },
+      { t:'看着岁月静好，骨子里却渴望失控、刺激与彻底颠覆', d:{C:3,O:2} },
+      { t:'看着佛系不争，其实野心早就铺到了五年之后', d:{A:3,S:2} }
+    ]
+  },
+  {
+    chapter:'第三幕 · 人际与伪装',
+    text:'如果让你挑选一件专属“反派信物”，你一眼会看中哪件？',
+    options:[
+      { t:'一枚藏着机关的复古怀表——时间与局势皆在掌握', d:{S:3,A:1} },
+      { t:'一把沾着玫瑰香气的银质折扇——温柔笑意下藏锋芒', d:{H:3,C:2} },
+      { t:'一顶染过暗红的荆棘王冠——痛并加冕，绝不低头', d:{A:3,O:2} },
+      { t:'一枚刻着誓言的黑曜石戒——只为守护与清算而存在', d:{M:3,O:2} }
+    ]
+  },
+
+  // 第四幕：终极剧本
+  {
+    chapter:'第四幕 · 终极剧本',
+    text:'正义主角拿着“爱与和平”的大道理劝你回头是岸，你会回他什么？',
+    options:[
+      { t:'“你之所以能站着讲仁义，是因为脏活我都替这世界干了。”', d:{A:3,S:2} },
+      { t:'“别急着审判我，你脚下这盘棋，连你自己都是我请来的。”', d:{S:3,H:2} },
+      { t:'“好无聊的台词啊，要不你先求求我，看我今天心情好不好？”', d:{C:3,H:2} },
+      { t:'“当年我求救的时候你们在哪？现在来谈慈悲，太晚了。”', d:{O:3,M:2} }
+    ]
+  },
+  {
+    chapter:'第四幕 · 终极剧本',
+    text:'如果你赢下了整场战争，站在权力之巅后你会做什么？',
+    options:[
+      { t:'重写一套更高效冷酷的新秩序，彻底终结愚蠢的混乱', d:{A:3,S:2} },
+      { t:'把台前留给傀儡，自己退居幕后享受绝对自由与掌控感', d:{S:3,H:2} },
+      { t:'觉得没意思了，说不定亲手给自己培养一个有趣的对手', d:{C:3,A:2} },
+      { t:'为重要的人建一座绝对安全的城，余生再无人敢犯', d:{M:3,O:2} }
+    ]
+  },
+  {
+    chapter:'第四幕 · 终极剧本',
+    text:'你最讨厌哪种类型的“伪善者”？',
+    options:[
+      { t:'既想要好处又想立牌坊，演得还漏洞百出的蠢货', d:{S:3,C:1} },
+      { t:'打着“为你好”的名义，肆意越界控制别人人生的人', d:{C:3,M:2} },
+      { t:'弱小无能却热衷道德绑架强者、拉所有人一起平庸的人', d:{A:3,O:1} },
+      { t:'当面一套背后一套，专挑自己身边人下黑手的白眼狼', d:{M:3,O:2} }
+    ]
+  },
+  {
+    chapter:'第四幕 · 终极剧本',
+    text:'假设你必须执行一次“完美犯罪级”的职场/人生逆袭，你最依赖什么？',
+    options:[
+      { t:'信息差与长线布局，每一步都留三套备用方案', d:{S:3,A:2} },
+      { t:'精准拿捏人性弱点，让对手心甘情愿帮我铺路', d:{H:3,S:2} },
+      { t:'破釜沉舟的魄力，别人不敢赌的局我敢押上全部', d:{C:3,A:2} },
+      { t:'熬死所有人的执念，只要没咽气就绝不认输', d:{O:3,A:2} }
+    ]
+  },
+  {
+    chapter:'第四幕 · 终极剧本',
+    text:'如果你注定在故事结局退场，你最希望留给世人怎样的最后一幕？',
+    options:[
+      { t:'大幕落下，所有人多年后才惊觉一切仍在我的预言之中', d:{S:3,A:2} },
+      { t:'在漫天火光中举杯微笑，美得惊心动魄，永生难忘', d:{C:3,H:2} },
+      { t:'护住想护的人后转身消失，江湖永远流传我的传说', d:{M:3,O:1} },
+      { t:'退场？我的剧本里没有输，就算下地狱也要当阎王', d:{A:3,O:3} }
+    ]
+  },
+  {
+    chapter:'第四幕 · 终极剧本',
+    text:'最后一道灵魂拷问：如果现在给你一个按钮，按下就能让讨厌的人消失，代价是你从此不再被人完全理解，你按吗？',
+    options:[
+      { t:'不按，直接消失太便宜他了，我要他清醒地看着自己输', d:{O:3,S:2} },
+      { t:'按，本来就没指望过凡人理解我，清净最重要', d:{A:3,C:2} },
+      { t:'把按钮藏起来研究机制，掌握按钮本身比按下它值钱多了', d:{S:3,H:2} },
+      { t:'留着当威慑，谁敢碰我的底线，我连眼都不眨就按下去', d:{M:3,C:2} }
+    ]
+  }
+];
+
+const ARCHETYPES = {
+  // 8 大核心原型
+  grandmaster: {
+    id:'grandmaster', code:'ARCHIVE #01', ssr:false, rarity:'稀有度 11.4%',
+    name:'幕后棋手', en:'THE GRANDMASTER',
+    tagline:'你从不亲自下场脏手，却让所有棋子按你的剧本走完一生。',
+    tags:['长线布局','情绪绝对零度','信息差猎手'],
+    quote:'“别急着恨我，你走过的每一步死棋，其实都是你自己选的。”',
+    core:'你是天生的战略型反派。相比情绪宣泄，你更迷恋“一切尽在掌握”的智性快感。你极其擅长透过表象看清局势与筹码，习惯在别人还在吵架时，就已经悄悄改写了牌桌规则。',
+    weapon:'降维打击的信息差与超强忍耐力。你从不打无准备之仗，往往在对手最得意、最松懈的那一刻，精准抽走他脚下最后一块砖。',
+    trigger:'有人把你当傻子糊弄，或者试图打乱你精心铺垫了很久的核心计划。',
+    weakness:'偶尔因为算得太清、防备心太重，反而容易错过那些毫无心机、笨拙却滚烫的真心。',
+    ally:'铁腕野心家', allyDesc:'你负责运筹帷幄，他负责横扫千军，堪称无解顶配。',
+    rival:'疯批美人', rivalDesc:'不按套路出牌的疯子，是你最难计算变量的头号克星。'
+  },
+  chaos: {
+    id:'chaos', code:'ARCHIVE #02', ssr:false, rarity:'稀有度 8.9%',
+    name:'疯批美人', en:'THE VELVET CHAOS',
+    tagline:'笑着就能掀翻整张牌桌，没人猜得到你下一秒是亲吻还是拔刀。',
+    tags:['极致反差感','优雅发疯','反骨天花板'],
+    quote:'“规矩太无聊了，不如我们把屋顶掀了，看看月亮长什么样？”',
+    core:'你骨子里流淌着反叛与审美至上的血液。你最讨厌虚伪的体面和无趣的规训，一旦觉得无聊或被挑衅，就会瞬间撕开温柔表象，用最漂亮、最极端的方式把虚伪的世界搅个天翻地覆。',
+    weapon:'不可预测的情绪张力与精准毒舌。别人怕失控，你却能在失控的边缘优雅起舞，让所有想拿捏你的人反被你吓破胆。',
+    trigger:'被强行驯化、道德绑架，或者被平庸乏味的人指手画脚。',
+    weakness:'极度怕无聊，也极度渴求一个能看懂你疯狂背后的孤独、并且敢接住你的人。',
+    ally:'笑面狐狸', allyDesc:'一个负责点火，一个负责递刀，所到之处寸草不生。',
+    rival:'冷面判官', rivalDesc:'油盐不进的绝对理性派，常常让你觉得一拳打在冰块上。'
+  },
+  avenger: {
+    id:'avenger', code:'ARCHIVE #03', ssr:false, rarity:'稀有度 10.6%',
+    name:'血色复仇者', en:'THE CRIMSON AVENGER',
+    tagline:'你的宽容只给无辜者，至于欠债的人，十年后你也照样连本带利清算。',
+    tags:['因果清算师','极度记仇','浴火重生'],
+    quote:'“我不是生来就心狠，我只是把你们教给我的课，一字不差还了回去。”',
+    core:'你的黑化从来不是无缘无故的恶，而是被辜负、被背叛后的彻底觉醒。你有着惊人的意志力与记性，哪怕跌入谷底也能默默舔舐伤口、积蓄力量，直到把所有看轻你的人亲手拉下神坛。',
+    weapon:'可怕的专注度与破釜沉舟的执行力。只要你认定了目标，时间、痛苦和代价都挡不住你。',
+    trigger:'信任被践踏、努力被窃取，或者被曾经最亲近的人背后捅刀。',
+    weakness:'执念太深时，容易在清算过去的过程里消耗掉自己本该享受新生的快乐。',
+    ally:'护短魔头', allyDesc:'同样重情重义也同样杀伐果断，彼此背靠背绝不背叛。',
+    rival:'笑面狐狸', rivalDesc:'最恨笑里藏刀的演技派，一眼就能点燃你的警惕雷达。'
+  },
+  sovereign: {
+    id:'sovereign', code:'ARCHIVE #04', ssr:false, rarity:'稀有度 9.8%',
+    name:'铁腕野心家', en:'THE SOVEREIGN',
+    tagline:'你从不屑于在别人的规则里讨赏，你要的是亲手坐上制定规则的王座。',
+    tags:['慕强本能','秩序重构者','天生上位者'],
+    quote:'“世人总爱骂野心家冷血，可如果我不坐上王座，难道把世界交给蠢货吗？”',
+    core:'你自带强大的气场与掌控欲，极度厌恶低效、软弱与拖泥带水。在你眼里，情感和面子都可以为更大的目标让路——你不是为了作恶而作恶，你只是不允许自己成为任人摆布的弱者。',
+    weapon:'雷霆手腕与绝对的资源整合力。你敢拍板、敢担责，越是混乱的局面，你越能迅速收编权力。',
+    trigger:'能力明明比别人强，却被迫屈居庸才之下听从愚蠢的指令。',
+    weakness:'习惯一个人扛起所有重量，很难真正向谁低头示弱，高处不胜寒是你的宿命。',
+    ally:'幕后棋手', allyDesc:'强强联手，他递思路你推落地，直接横扫全场。',
+    rival:'堕落救世主', rivalDesc:'同样想重塑世界，但理念截然相反，一山不容二虎。'
+  },
+  guardian: {
+    id:'guardian', code:'ARCHIVE #05', ssr:false, rarity:'稀有度 12.1%',
+    name:'护短魔头', en:'THE FIERCE GUARDIAN',
+    tagline:'世人骂你蛮不讲理，可你划进羽翼里的那几个人，谁动一下就是死罪。',
+    tags:['双标天花板','偏爱即正义','逆鳞不可触'],
+    quote:'“全天下怎么评价我无所谓，但你动了我的人，我就掀了这全天下。”',
+    core:'你是全图鉴里最“双标”也最迷人的反派。对外人，你冷漠、锋利、油盐不进；但对你真正认定的家人、爱人或死党，你可以毫无底线地兜底撑腰，哪怕与全世界为敌也在所不惜。',
+    weapon:'毫无保留的爆发力与极强的领地威慑。平时你不主动惹事，可一旦有人触碰你的逆鳞，你的反击会狠到让人终生后悔。',
+    trigger:'你珍视的人受了委屈，或者有人试图利用你的软肋威胁你。',
+    weakness:'太重情义，如果恰好被自己拼命守护的人背刺，那是唯一能让你彻底破防的刀。',
+    ally:'血色复仇者', allyDesc:'三观高度契合，恩怨分明，绝不会在关键时刻掉链子。',
+    rival:'幕后棋手', rivalDesc:'对方总把人当棋子算计，与你“护自己人”的铁律天生犯冲。'
+  },
+  arbiter: {
+    id:'arbiter', code:'ARCHIVE #06', ssr:false, rarity:'稀有度 9.5%',
+    name:'冷面判官', en:'THE COLD ARBITER',
+    tagline:'你不信廉价的慈悲，你只信绝对理性与以恶制恶的冰冷天平。',
+    tags:['绝对理性','人间清醒','暗黑秩序'],
+    quote:'“善良如果没有牙齿，就只是助长恶意的帮凶。”',
+    core:'你像一台精准而冷酷的精密仪器，能在一秒内剥离情绪滤镜看穿人性的丑陋。你讨厌蠢人和圣母，在别人还在犹豫讲情面时，你已经冷静地做出了最利落、也最不留情面的裁决。',
+    weapon:'一针见血的洞察力与极低的共情内耗。道德绑架对你完全无效，因为你心里只有自己那把铁律标尺。',
+    trigger:'愚蠢的偏袒、毫无底线的双标，以及拿“情绪”当借口逃避责任的人。',
+    weakness:'有时对自己也同样苛刻，连累了想喘口气时都不允许自己显得脆弱。',
+    ally:'铁腕野心家', allyDesc:'双方都不废话，只看结果与效率，合作起来极度爽快。',
+    rival:'疯批美人', rivalDesc:'最受不了毫无逻辑、纯粹为了好玩就搞破坏的混沌体。'
+  },
+  fox: {
+    id:'fox', code:'ARCHIVE #07', ssr:false, rarity:'稀有度 11.8%',
+    name:'笑面狐狸', en:'THE SMILING FOX',
+    tagline:'你永远笑得最温柔无害，可最后被你卖了的人，还在替你数钱。',
+    tags:['顶级伪装者','人心捕手','温柔一刀'],
+    quote:'“别紧张呀，我只是顺手帮了你一个小忙，至于代价嘛……以后再说。”',
+    core:'你深谙人情世故与心理博弈，是人群中最具迷惑性的高阶反派。你从不把野心和敌意写在脸上，反而总能用恰到好处的示弱、赞美与松弛感，让对手卸下所有防备。',
+    weapon:'顶级的共情伪装与话术掌控。你太懂每个人最缺什么、最怕什么，三言两语就能让人心甘情愿为你所用。',
+    trigger:'被人当众拆穿伪装，或者遇到死活不吃你这套糖衣炮弹的硬骨头。',
+    weakness:'演得太久、面具戴得太熟练，偶尔深夜独处时会突然分不清哪个才是真实的自己。',
+    ally:'疯批美人', allyDesc:'你唱白脸他唱黑脸，一个控场一个收割，绝妙搭档。',
+    rival:'冷面判官', rivalDesc:'对方完全免疫情绪价值，你的高段位演技在他面前容易失效。'
+  },
+  messiah: {
+    id:'messiah', code:'ARCHIVE #08', ssr:false, rarity:'稀有度 8.4%',
+    name:'堕落救世主', en:'THE FALLEN MESSIAH',
+    tagline:'你曾比任何人都想拯救这个世界，直到你发现——毁掉重来才是最温柔的解法。',
+    tags:['理想主义黑化','悲剧美学','执念成魔'],
+    quote:'“我试过用光去照亮他们，可他们更喜欢待在泥潭里，那就由我来替他们做决定吧。”',
+    core:'你拥有极高的精神洁癖与宏大愿景。你并不是天生坏种，恰恰相反，你曾经极其赤诚；只是在看透世界的荒诞与人性的凉薄后，你决定用极端的手段，亲手强行矫正这个歪斜的世界。',
+    weapon:'极具感染力的信念感与偏执魅力。你甚至不需要逼迫别人，就能让无数追随者心甘情愿为你赴汤蹈火。',
+    trigger:'目睹丑恶大行其道、善良却反复被羞辱的荒谬现实。',
+    weakness:'背负了太多本不该由你一个人承担的宿命感，一旦执念受挫，极易陷入自我毁灭式的消耗。',
+    ally:'护短魔头', allyDesc:'他懂你骨子里的赤诚，也愿意陪你一起对抗腐朽的世界。',
+    rival:'铁腕野心家', rivalDesc:'他只信利益与强权，你却执着于重塑信仰，注定殊途同归又针锋相对。'
+  },
+
+  // 4 大 SSR 隐藏稀有款
+  void_observer: {
+    id:'void_observer', code:'SSR HIDDEN #09', ssr:true, rarity:'SSR 隐藏款 · 仅 2.1%',
+    name:'虚无观测者', en:'THE VOID OBSERVER',
+    tagline:'你既不站正派也不站反派，你只是坐在高维看台，微笑着看众生互相撕咬。',
+    tags:['SSR隐藏档案','上帝视角','高维冷感'],
+    quote:'“正义还是邪恶？不过是棋盘上两种不同颜色的颜料罢了。”',
+    core:'恭喜触发稀有隐藏款！你的各项暗黑维度极其均衡且深不可测，早已跳脱出普通的爱恨情仇。你不轻易投入情绪，也不执着于输赢，更像一个洞悉一切剧本走向的高维旁观者。',
+    weapon:'彻底的抽离感与看透本质的直觉。因为你毫无软肋、无欲则刚，世间绝大多数诱惑和威胁对你都毫无作用。',
+    trigger:'几乎没有什么能真正激怒你，唯一让你出手的理由，是“这场戏实在太难看了”。',
+    weakness:'太清醒、太抽离，常常觉得人间喧闹与己无关，很难真正沉浸在俗世的烟火气里。',
+    ally:'幕后棋手', allyDesc:'同样喜欢站在棋盘之外看世界，聊天永远不用解释第二遍。',
+    rival:'血色复仇者', rivalDesc:'极致炙热的执念与你极致的虚无冷感，是光谱上最远的两端。'
+  },
+  white_saint: {
+    id:'white_saint', code:'SSR HIDDEN #10', ssr:true, rarity:'SSR 隐藏款 · 仅 1.8%',
+    name:'纯白伪善者', en:'THE WHITE SAINT',
+    tagline:'全天下都把你供在神坛上歌颂善良，只有你自己知道——每一步算计都滴水不漏。',
+    tags:['SSR隐藏档案','顶级白切黑','神格伪装'],
+    quote:'“嘘，别说是我做的。毕竟在大家眼里，我一直都是最心软的那一个呀。”',
+    core:'恭喜触发稀有隐藏款！你是“白切黑”的终极形态——兼具极高的谋略、顶级伪装与滴水不漏的体面。你从不让人抓到把柄，总能在占尽便宜的同时，还能让全世界站出来替你说话。',
+    weapon:'无懈可击的“好人光环”+ 借刀杀人的顶级艺术。对手甚至直到出局，都还在感谢你曾温柔安慰过他。',
+    trigger:'有人试图毁掉你苦心经营的完美声誉，或者逼你不得不当众撕下温润面具。',
+    weakness:'永远要维持“完美无瑕”的体面，其实很累；你内心深处渴望有一个人，见过你最暗黑的真面目却依然偏爱你。',
+    ally:'笑面狐狸', allyDesc:'两个顶级演技派同台，只需一个眼神就能默契完成收割。',
+    rival:'疯批美人', rivalDesc:'最怕不讲体面、直接当众把你面具扯下来的疯子。'
+  },
+  abyssal_twin: {
+    id:'abyssal_twin', code:'SSR HIDDEN #11', ssr:true, rarity:'SSR 隐藏款 · 仅 1.9%',
+    name:'深渊共犯', en:'THE ABYSSAL TWIN',
+    tagline:'你的爱与恨都带着滚烫的毒性，要么彻底远离，要么一起坠入深渊永不背叛。',
+    tags:['SSR隐藏档案','极致偏执','毁灭浪漫'],
+    quote:'“如果天堂不收留我们，那我就亲手为你建一座只属于我们的深渊。”',
+    core:'恭喜触发稀有隐藏款！你同时拥有极高的偏执执念、疯批张力与护短底线。你的情感浓度远超常人，既能给出令人窒息的极致偏爱，也能在感到背叛的瞬间展现出惊人的毁灭美学。',
+    weapon:'孤注一掷的深情与毫无保留的疯狂。你一旦决定锁死一个人或一件事，全世界都拦不住你的引力。',
+    trigger:'被反复试探真心、被轻视敷衍，或者有人企图从你手里抢走你认定的人。',
+    weakness:'爱得太满太烈，容易把自己和对方都逼到情绪悬崖，学会留三分余地是你一生的课题。',
+    ally:'护短魔头', allyDesc:'只有同样浓烈、同样只偏爱自己人的狠角色，才接得住你的炽热。',
+    rival:'虚无观测者', rivalDesc:'最恨那种永远冷静抽离、怎么撩拨都不动声色的冰山。'
+  },
+  apex_overlord: {
+    id:'apex_overlord', code:'SSR HIDDEN #12', ssr:true, rarity:'SSR 隐藏款 · 仅 1.5%',
+    name:'终极魔王', en:'THE APEX OVERLORD',
+    tagline:'谋略、野心与疯狂三位一体——你不是故事里的反派，你就是整个世界的最终 Boss。',
+    tags:['SSR隐藏档案','满级大魔王','天命反派'],
+    quote:'“他们叫我反派，不过是因为历史还没轮到由我来执笔。”',
+    core:'恭喜触发全图鉴最稀有的隐藏档案！你在谋略、野心与张力三大维度同时拉满，既有棋手的冷静、王者的魄力，又有关键时刻敢掀翻一切的狠劲。你天生就不甘于做配角，注定要在自己的人生版图里称王。',
+    weapon:'全维度碾压的综合气场。文斗拼脑子你赢，武斗拼胆魄你更赢，顺风局你稳如泰山，逆风局你照样能翻盘。',
+    trigger:'被低维规则束缚手脚，或被不自量力的人挑衅权威。',
+    weakness:'极难遇到真正旗鼓相当的对手或伴侣，很多时候你的孤独，只是因为走得比所有人都快。',
+    ally:'虚无观测者', allyDesc:'唯有同样站在高维的人，才能与你平起平坐对弈天下。',
+    rival:'终极魔王（你自己）', rivalDesc:'能打败满级大魔王的，从来只有你偶尔的傲慢与倦怠。'
+  }
+};
+
+// 状态管理
+let currentIdx = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let currentResult = null;
+let currentScores = null;
+
+const $ = id => document.getElementById(id);
+
+function showView(viewId){
+  ['viewCover','viewQuiz','viewLoading','viewResult'].forEach(id => {
+    $(id).hidden = (id !== viewId);
+  });
+  document.body.classList.toggle('playing', viewId === 'viewQuiz');
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function showToast(msg){
+  const el = $('toast');
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>{ el.hidden = true; }, 2200);
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[currentIdx];
+  const pct = ((currentIdx + 1) / QUESTIONS.length) * 100;
+  $('topProgress').style.width = pct + '%';
+  $('qIndex').textContent = `${String(currentIdx+1).padStart(2,'0')} / ${QUESTIONS.length}`;
+  $('qChapter').textContent = q.chapter;
+  $('qScene').textContent = `SCENARIO ${String(currentIdx+1).padStart(2,'0')}`;
+  $('qText').textContent = q.text;
+  $('btnPrev').disabled = (currentIdx === 0);
+
+  const box = $('qOptions');
+  box.innerHTML = '';
+  const keys = ['A','B','C','D'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt' + (answers[currentIdx] === i ? ' selected' : '');
+    btn.innerHTML = `<span class="opt-key">${keys[i]}</span><span class="opt-txt">${opt.t}</span>`;
+    btn.onclick = () => selectOption(i);
+    box.appendChild(btn);
+  });
+
+  // 重新触发卡片进场动画
+  const card = $('qCard');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = '';
+}
+
+function selectOption(optIdx){
+  answers[currentIdx] = optIdx;
+  const btns = $('qOptions').querySelectorAll('.opt');
+  btns.forEach((b, i) => b.classList.toggle('selected', i === optIdx));
+
+  setTimeout(() => {
+    if(currentIdx < QUESTIONS.length - 1){
+      currentIdx++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  }, 190);
+}
+
+function computeResult(){
+  const raw = { S:0, A:0, C:0, O:0, H:0, M:0 };
+  answers.forEach((optIdx, qIdx) => {
+    if(optIdx == null) return;
+    const d = QUESTIONS[qIdx].options[optIdx].d;
+    Object.keys(d).forEach(k => raw[k] += d[k]);
+  });
+
+  // 归一化到 35~98 分，便于雷达图和视觉呈现
+  const maxPossible = { S:36, A:36, C:34, O:32, H:30, M:30 };
+  const norm = {};
+  Object.keys(raw).forEach(k => {
+    const ratio = Math.min(1, raw[k] / (maxPossible[k] * 0.72));
+    norm[k] = Math.round(36 + ratio * 62);
+  });
+
+  // 排序维度
+  const sorted = Object.entries(norm).sort((a,b) => b[1] - a[1]);
+  const [top1, val1] = sorted[0];
+  const [top2, val2] = sorted[1];
+  const spread = sorted[0][1] - sorted[5][1];
+
+  let archKey = 'grandmaster';
+
+  // 先判定 4 大 SSR 隐藏款
+  if(norm.S >= 78 && norm.A >= 78 && norm.C >= 72){
+    archKey = 'apex_overlord';
+  } else if(norm.H >= 78 && norm.S >= 76 && norm.C <= 64){
+    archKey = 'white_saint';
+  } else if(norm.O >= 76 && norm.M >= 74 && norm.C >= 68){
+    archKey = 'abyssal_twin';
+  } else if(spread <= 18 && norm.S >= 65){
+    archKey = 'void_observer';
+  } else {
+    // 8 大核心原型精准映射
+    const pair = top1 + top2;
+    if(top1 === 'S'){
+      archKey = (top2 === 'H') ? 'fox' : (top2 === 'O' ? 'arbiter' : 'grandmaster');
+    } else if(top1 === 'C'){
+      archKey = 'chaos';
+    } else if(top1 === 'O'){
+      archKey = (top2 === 'A' || top2 === 'S') ? 'messiah' : 'avenger';
+    } else if(top1 === 'A'){
+      archKey = (top2 === 'S' && norm.C < 55) ? 'arbiter' : 'sovereign';
+    } else if(top1 === 'M'){
+      archKey = 'guardian';
+    } else if(top1 === 'H'){
+      archKey = 'fox';
+    }
+  }
+
+  return { arch: ARCHETYPES[archKey], scores: norm };
+}
+
+function finishQuiz(){
+  showView('viewLoading');
+  const msgs = [
+    ['正在解密你的暗黑人格档案…', '核算 6 维暗黑指数与隐藏款触发条件'],
+    ['正在比对 12 种反派原型图谱…', '检测是否存在 SSR 隐藏档案信号'],
+    ['档案解密完成，准备封缄…', '即将揭晓你的灵魂反派底色']
+  ];
+  let step = 0;
+  const timer = setInterval(() => {
+    step++;
+    if(step < msgs.length){
+      $('loadTitle').textContent = msgs[step][0];
+      $('loadSub').textContent = msgs[step][1];
+    } else {
+      clearInterval(timer);
+      const { arch, scores } = computeResult();
+      currentResult = arch;
+      currentScores = scores;
+      renderResult(arch, scores);
+      showView('viewResult');
+    }
+  }, 550);
+}
+
+function buildRadarSVG(scores){
+  const cx = 150, cy = 140, r = 92;
+  const n = DIMS.length;
+  const pt = (idx, ratio) => {
+    const angle = -Math.PI/2 + (idx * 2 * Math.PI / n);
+    return [cx + Math.cos(angle)*r*ratio, cy + Math.sin(angle)*r*ratio];
+  };
+
+  let grid = '';
+  [0.25, 0.5, 0.75, 1].forEach(lv => {
+    const pts = DIMS.map((_, i) => pt(i, lv).map(v=>v.toFixed(1)).join(',')).join(' ');
+    grid += `<polygon points="${pts}" fill="none" stroke="rgba(212,175,106,0.2)" stroke-width="1"/>`;
+  });
+
+  let axes = '';
+  let labels = '';
+  DIMS.forEach((d, i) => {
+    const [x, y] = pt(i, 1);
+    axes += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(212,175,106,0.18)" stroke-width="1"/>`;
+    const [lx, ly] = pt(i, 1.24);
+    labels += `<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" fill="#D4AF6A" font-size="12" font-family="PingFang SC,sans-serif">${d.label}</text>`;
+  });
+
+  const dataPts = DIMS.map((d, i) => pt(i, scores[d.key]/100).map(v=>v.toFixed(1)).join(',')).join(' ');
+  const dots = DIMS.map((d, i) => {
+    const [x, y] = pt(i, scores[d.key]/100);
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#E83B4C" stroke="#FFE3A3" stroke-width="1.2"/>`;
+  }).join('');
+
+  return `
+  <svg viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="rg" cx="50%" cy="50%" r="55%">
+        <stop offset="0%" stop-color="#E83B4C" stop-opacity="0.58"/>
+        <stop offset="100%" stop-color="#D4AF6A" stop-opacity="0.22"/>
+      </radialGradient>
+    </defs>
+    ${grid}${axes}
+    <polygon points="${dataPts}" fill="url(#rg)" stroke="#E83B4C" stroke-width="2"/>
+    ${dots}${labels}
+  </svg>`;
+}
+
+function renderResult(arch, scores){
+  $('resCode').textContent = arch.code;
+  const rar = $('resRarity');
+  rar.textContent = arch.rarity;
+  rar.className = 'rarity-pill' + (arch.ssr ? ' ssr' : '');
+
+  $('resEn').textContent = arch.en;
+  $('resName').textContent = arch.name;
+  $('resTagline').textContent = arch.tagline;
+  $('resTags').innerHTML = arch.tags.map(t => `<span class="res-tag"># ${t}</span>`).join('');
+  $('resQuote').textContent = arch.quote;
+
+  $('radarBox').innerHTML = buildRadarSVG(scores);
+  $('dimList').innerHTML = DIMS.map(d => `
+    <div class="dim-row">
+      <span class="dim-name">${d.label}</span>
+      <div class="dim-bar"><div class="dim-fill" style="width:${scores[d.key]}%"></div></div>
+      <span class="dim-val">${scores[d.key]}</span>
+    </div>
+  `).join('');
+
+  $('resCore').textContent = arch.core;
+  $('resWeapon').textContent = arch.weapon;
+  $('resTrigger').textContent = arch.trigger;
+  $('resWeakness').textContent = arch.weakness;
+  $('resAlly').textContent = arch.ally;
+  $('resAllyDesc').textContent = arch.allyDesc;
+  $('resRival').textContent = arch.rival;
+  $('resRivalDesc').textContent = arch.rivalDesc;
+}
+
+// 纯原生 Canvas 绘制高清 9:16 小红书分享海报（零外部依赖，微信/小红书内置浏览器 100% 稳定）
+function generatePoster(){
+  if(!currentResult || !currentScores) return;
+  const arch = currentResult;
+  const scores = currentScores;
+
+  const W = 900, H = 1480;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // 背景渐变
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0, '#141118');
+  bgGrad.addColorStop(0.5, '#0D0C0F');
+  bgGrad.addColorStop(1, '#1A1116');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // 顶部暗红氛围光晕
+  const glow = ctx.createRadialGradient(W/2, 160, 20, W/2, 160, 480);
+  glow.addColorStop(0, 'rgba(200,40,56,0.28)');
+  glow.addColorStop(1, 'rgba(200,40,56,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, 650);
+
+  // 外框线
+  ctx.strokeStyle = 'rgba(212,175,106,0.45)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(36, 36, W-72, H-72);
+  ctx.strokeStyle = 'rgba(212,175,106,0.16)';
+  ctx.strokeRect(48, 48, W-96, H-96);
+
+  // 顶部红金装饰条
+  ctx.fillStyle = '#C82838';
+  ctx.fillRect(36, 36, 260, 7);
+  ctx.fillStyle = '#D4AF6A';
+  ctx.fillRect(296, 36, W-332, 7);
+
+  // 顶部编号与稀有度
+  ctx.font = '600 22px Menlo,monospace';
+  ctx.fillStyle = '#9C9284';
+  ctx.fillText('DARK ARCHETYPE LAB · ' + arch.code, 76, 108);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = arch.ssr ? '#FFE3A3' : '#FF7D8A';
+  ctx.font = '600 23px "PingFang SC",sans-serif';
+  ctx.fillText(arch.rarity, W-76, 108);
+  ctx.textAlign = 'left';
+
+  // 分隔线
+  ctx.strokeStyle = 'rgba(212,175,106,0.22)';
+  ctx.beginPath(); ctx.moveTo(76, 134); ctx.lineTo(W-76, 134); ctx.stroke();
+
+  // 标题区
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#D4AF6A';
+  ctx.font = '600 22px Menlo,monospace';
+  ctx.fillText(arch.en, W/2, 204);
+
+  ctx.fillStyle = '#F7EFE1';
+  ctx.font = '700 74px "Songti SC","STSong",Georgia,serif';
+  ctx.fillText(arch.name, W/2, 294);
+
+  // 一句话判词（自动换行）
+  ctx.fillStyle = '#FF9AA4';
+  ctx.font = '500 28px "PingFang SC",sans-serif';
+  drawWrappedText(ctx, arch.tagline, W/2, 356, W-160, 42, 'center');
+
+  // 标签胶囊
+  ctx.font = '500 22px "PingFang SC",sans-serif';
+  const tagText = arch.tags.map(t => '# ' + t).join('    ');
+  ctx.fillStyle = '#D4AF6A';
+  ctx.fillText(tagText, W/2, 452);
+
+  // 雷达图绘制
+  const cx = W/2, cy = 670, R = 152;
+  const n = DIMS.length;
+  const pt = (idx, ratio) => {
+    const a = -Math.PI/2 + (idx * 2 * Math.PI / n);
+    return [cx + Math.cos(a)*R*ratio, cy + Math.sin(a)*R*ratio];
+  };
+  [0.25, 0.5, 0.75, 1].forEach(lv => {
+    ctx.beginPath();
+    DIMS.forEach((_, i) => {
+      const [x,y] = pt(i, lv);
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    });
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(212,175,106,0.25)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  });
+  DIMS.forEach((d, i) => {
+    const [x,y] = pt(i, 1);
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(x,y);
+    ctx.strokeStyle = 'rgba(212,175,106,0.2)';
+    ctx.stroke();
+    const [lx,ly] = pt(i, 1.24);
+    ctx.fillStyle = '#D4AF6A';
+    ctx.font = '500 24px "PingFang SC",sans-serif';
+    ctx.fillText(`${d.label} ${scores[d.key]}`, lx, ly + 8);
+  });
+  ctx.beginPath();
+  DIMS.forEach((d, i) => {
+    const [x,y] = pt(i, scores[d.key]/100);
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(200,40,56,0.42)';
+  ctx.fill();
+  ctx.strokeStyle = '#E83B4C';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // 台词卡片
+  ctx.textAlign = 'left';
+  ctx.fillStyle = 'rgba(200,40,56,0.12)';
+  ctx.fillRect(76, 892, W-152, 134);
+  ctx.fillStyle = '#E83B4C';
+  ctx.fillRect(76, 892, 6, 134);
+  ctx.fillStyle = '#F3EDE2';
+  ctx.font = '600 26px "Songti SC","STSong",serif';
+  drawWrappedText(ctx, arch.quote, 108, 944, W-210, 40, 'left');
+
+  // 核心解析摘要
+  ctx.fillStyle = '#D4AF6A';
+  ctx.font = '600 24px "PingFang SC",sans-serif';
+  ctx.fillText('▸ 反派人格解剖', 76, 1080);
+  ctx.fillStyle = '#C9C0B1';
+  ctx.font = '400 24px "PingFang SC",sans-serif';
+  drawWrappedText(ctx, arch.core, 76, 1122, W-152, 38, 'left');
+
+  // 拍档与宿敌
+  ctx.fillStyle = 'rgba(255,255,255,0.04)';
+  ctx.fillRect(76, 1266, 360, 96);
+  ctx.fillRect(464, 1266, 360, 96);
+  ctx.strokeStyle = 'rgba(212,175,106,0.28)';
+  ctx.strokeRect(76, 1266, 360, 96);
+  ctx.strokeRect(464, 1266, 360, 96);
+
+  ctx.fillStyle = '#8C8375';
+  ctx.font = '400 20px "PingFang SC",sans-serif';
+  ctx.fillText('最佳共犯', 98, 1300);
+  ctx.fillText('命中宿敌', 486, 1300);
+
+  ctx.fillStyle = '#E5C687';
+  ctx.font = '700 28px "Songti SC",serif';
+  ctx.fillText(arch.ally, 98, 1340);
+  ctx.fillText(arch.rival, 486, 1340);
+
+  // 底部落款
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#7D7468';
+  ctx.font = '400 20px "PingFang SC",sans-serif';
+  ctx.fillText('《如果你成了反派，会是哪一种？》 · 24题暗黑人格绝密档案', W/2, 1416);
+
+  const dataUrl = canvas.toDataURL('image/png');
+  $('posterImg').src = dataUrl;
+  $('posterModal').hidden = false;
+}
+
+function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, align){
+  ctx.textAlign = align || 'left';
+  let line = '';
+  let currY = y;
+  for(let i = 0; i < text.length; i++){
+    const testLine = line + text[i];
+    if(ctx.measureText(testLine).width > maxWidth && i > 0){
+      ctx.fillText(line, x, currY);
+      line = text[i];
+      currY += lineHeight;
+    } else {
+      line = testLine;
+    }
+  }
+  ctx.fillText(line, x, currY);
+}
+
+function openDex(){
+  const grid = $('dexGrid');
+  grid.innerHTML = Object.values(ARCHETYPES).map(a => {
+    const isMine = currentResult && currentResult.id === a.id;
+    return `
+      <div class="dex-item ${isMine ? 'mine' : ''} ${a.ssr ? 'ssr' : ''}">
+        <div class="dex-name">${a.name} ${isMine ? '✦' : ''}</div>
+        <div class="dex-tag">${a.ssr ? 'SSR 隐藏款' : a.code} · ${a.tags[0]}</div>
+        <div class="dex-desc">${a.tagline}</div>
+      </div>
+    `;
+  }).join('');
+  $('dexModal').hidden = false;
+}
+
+// 事件绑定
+$('btnStart').onclick = () => {
+  currentIdx = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  showView('viewQuiz');
+  renderQuestion();
+};
+
+$('btnPrev').onclick = () => {
+  if(currentIdx > 0){
+    currentIdx--;
+    renderQuestion();
+  }
+};
+
+$('btnPoster').onclick = generatePoster;
+$('btnOpenDexCover').onclick = openDex;
+$('btnOpenDexRes').onclick = openDex;
+
+$('btnRetest').onclick = () => {
+  currentIdx = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  showView('viewQuiz');
+  renderQuestion();
+};
+
+$('btnDownloadPoster').onclick = () => {
+  const a = document.createElement('a');
+  a.href = $('posterImg').src;
+  a.download = `反派人格档案-${currentResult ? currentResult.name : '结果'}.png`;
+  a.click();
+  showToast('高清海报已开始下载');
+};
+
+document.querySelectorAll('[data-close]').forEach(btn => {
+  btn.onclick = () => { $(btn.dataset.close).hidden = true; };
+});
+document.querySelectorAll('.modal').forEach(m => {
+  m.onclick = (e) => { if(e.target === m) m.hidden = true; };
+});
+</script>
+</body>
+</html>
