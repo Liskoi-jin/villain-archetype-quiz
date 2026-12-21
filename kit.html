@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111114">
+<title>手机发布中转页｜反派人格测试上架与笔记素材</title>
+<style>
+:root{
+  --bg:#111114;
+  --card:#1A1A20;
+  --line:rgba(255,255,255,.1);
+  --ink:#F4F2EE;
+  --sub:#B4B0A8;
+  --red:#E83B4C;
+  --gold:#D4AF6A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:14.5px;line-height:1.65;padding:16px 14px 48px;
+}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.hd{
+  background:linear-gradient(135deg,#24151A,#191920);
+  border:1px solid rgba(212,175,106,.35);border-radius:14px;padding:16px;
+}
+.hd h1{margin:0 0 6px;font-size:18px;color:var(--gold)}
+.hd p{margin:0;font-size:13px;color:var(--sub)}
+.steps{
+  display:flex;flex-direction:column;gap:6px;margin-top:10px;
+  font-size:12.5px;color:#E6DFD3;background:rgba(0,0,0,.25);padding:10px 12px;border-radius:10px;
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;
+}
+.card-title{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  margin-bottom:10px;font-size:15px;font-weight:600;color:var(--gold);
+}
+.img-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.img-box{
+  background:#0D0C0F;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;
+}
+.img-box img{width:100%;border-radius:8px;display:block}
+.img-cap{font-size:12px;color:var(--sub);margin:7px 0 6px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:8px 13px;border-radius:8px;border:none;cursor:pointer;
+  font-size:13px;font-weight:600;color:#fff;
+  background:linear-gradient(135deg,#C82838,#9E1C2A);
+  text-decoration:none;
+}
+.btn:active{transform:scale(.97)}
+.btn-sm{padding:6px 11px;font-size:12px}
+.btn-outline{
+  background:rgba(212,175,106,.12);color:var(--gold);
+  border:1px solid rgba(212,175,106,.4);
+}
+.copy-box{
+  background:#121216;border:1px solid var(--line);border-radius:10px;
+  padding:11px 12px;font-size:13.5px;color:#EAE6DF;white-space:pre-wrap;
+  word-break:break-all;margin-bottom:10px;
+}
+.field-hd{
+  display:flex;justify-content:space-between;align-items:center;
+  margin:12px 0 6px;font-size:13px;color:var(--sub);
+}
+.field-hd:first-of-type{margin-top:2px}
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translateX(-50%);
+  background:#22222A;border:1px solid var(--gold);color:#fff;
+  padding:9px 18px;border-radius:999px;font-size:13px;z-index:99;
+  box-shadow:0 10px 30px rgba(0,0,0,.6);
+}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hd">
+    <h1>📱 小红书手机发布中转页</h1>
+    <p>反派人格测试 · 个人售卖上架 + 笔记发布全套素材</p>
+    <div class="steps">
+      <div>① 长按下方 2 张高清图保存到手机相册</div>
+      <div>② 打开小红书「个人售卖」粘贴商品标题/简介上架</div>
+      <div>③ 发布小红书笔记，选 2 张图 + 粘贴标题正文 + 关联刚上架的商品</div>
+    </div>
+  </section>
+
+  <!-- 1. 图片保存区 -->
+  <section class="card">
+    <div class="card-title">
+      <span>一、长按保存 2 张高清图</span>
+      <span style="font-size:12px;color:var(--sub);font-weight:400">主图 / 笔记通用</span>
+    </div>
+    <div class="img-grid">
+      <div class="img-box">
+        <img src="./assets/villain-cover.jpg" alt="封面主图">
+        <div class="img-cap">图1：主图 / 笔记封面</div>
+        <a class="btn btn-sm btn-outline" href="./assets/villain-cover.jpg" download="villain-cover.jpg">下载图1</a>
+      </div>
+      <div class="img-box">
+        <img src="./assets/villain-detail.jpg" alt="详情卖点图">
+        <div class="img-cap">图2：详情 / 笔记内页</div>
+        <a class="btn btn-sm btn-outline" href="./assets/villain-detail.jpg" download="villain-detail.jpg">下载图2</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 个人售卖上架区 -->
+  <section class="card">
+    <div class="card-title">
+      <span>二、手机「个人售卖」上架文案</span>
+      <a class="btn btn-sm btn-outline" href="./index.html" target="_blank">预览测试页</a>
+    </div>
+
+    <div class="field-hd">
+      <span>商品标题（推荐售价 1.99 元）</span>
+      <button class="btn btn-sm" data-copy="prodTitle">一键复制</button>
+    </div>
+    <div class="copy-box" id="prodTitle">反派人格绝密档案测试｜24题深度心理测试 8大原型+4隐藏款 在线链接</div>
+
+    <div class="field-hd">
+      <span>商品详情描述</span>
+      <button class="btn btn-sm" data-copy="prodDesc">一键复制</button>
+    </div>
+    <div class="copy-box" id="prodDesc">24道沉浸式情景博弈，撕掉客套滤镜，测出你灵魂深处的反派原型（幕后棋手/疯批美人/血色复仇者/铁腕野心家/护短魔头/冷面判官/笑面狐狸/堕落救世主 + 4大超稀有SSR隐藏款）。
+附六维暗黑底色雷达图、黑化触发点、致命武器、宿敌拍档深度解剖，测完可一键生成高清专属档案海报。
+虚拟在线链接，无实物发货，拍下后发专属测试网址，手机点开即测。</div>
+
+    <div class="field-hd">
+      <span>买家拍下发货话术（含在线链接）</span>
+      <button class="btn btn-sm" data-copy="deliveryMsg">一键复制</button>
+    </div>
+    <div class="copy-box" id="deliveryMsg">感谢拍下🖤 点击下方链接即可开启你的《24题反派人格绝密档案》测验（建议凭第一直觉作答，测完可一键保存专属海报）：
+https://liskoi-jin.github.io/villain-archetype-quiz/</div>
+
+    <div class="field-hd">
+      <span>纯在线测试链接</span>
+      <button class="btn btn-sm" data-copy="quizUrl">一键复制</button>
+    </div>
+    <div class="copy-box" id="quizUrl">https://liskoi-jin.github.io/villain-archetype-quiz/</div>
+  </section>
+
+  <!-- 3. 小红书笔记发布区 -->
+  <section class="card">
+    <div class="card-title">
+      <span>三、小红书笔记标题 & 正文</span>
+    </div>
+
+    <div class="field-hd">
+      <span>笔记标题</span>
+      <button class="btn btn-sm" data-copy="noteTitle">一键复制</button>
+    </div>
+    <div class="copy-box" id="noteTitle">如果你成了反派，会是哪一种？准到发毛</div>
+
+    <div class="field-hd">
+      <span>笔记正文（含试玩题 + 标签）</span>
+      <button class="btn btn-sm" data-copy="noteBody">一键复制</button>
+    </div>
+    <div class="copy-box" id="noteBody">每个人温和克制的外壳下，都藏着一套没被启动过的暗黑剧本🖤
+
+凭第一直觉先试玩 3 道情景题：
+1️⃣ 掌握了对手足以毁掉前途的秘密，你会？
+A. 不动声色存好，等筹码翻十倍再亮牌
+B. 笑着约他喝咖啡，让他自己猜我知道多少
+C. 直接掀桌公开，看他体面崩塌才解气
+D. 没动到我的人就先当保命底牌
+
+2️⃣ 极度愤怒到临界点时，你外在是什么状态？
+A. 异常冷静，语速变慢
+B. 嘴角挂着笑，句句往肺管子上扎
+C. 一言不发直接排复仇时间表
+D. 气场瞬间压迫感拉满
+
+3️⃣ 正义主角劝你回头是岸，你会回什么？
+A. “你站着讲仁义，是因为脏活我都干了”
+B. “你脚下这盘棋，连你自己都是我请来的”
+C. “好无聊，先求求我看我心情好不好”
+D. “当年我求救时你们在哪？现在太晚了”
+
+✨ 完整版【24题反派人格绝密档案】已上线！
+包含 8 大常规反派原型（幕后棋手 / 疯批美人 / 血色复仇者 / 铁腕野心家 / 护短魔头 / 冷面判官 / 笑面狐狸 / 堕落救世主）+ 4 大超稀有 SSR 隐藏款！
+测完自动生成【六维暗黑雷达图 + 深度性格解剖 + 高清专属海报】可以直接晒图！
+
+👇 想测完整 24 题在线版的宝子，直接点左下角商品即可获取，测完欢迎来评论区报出你的反派代号！
+
+#趣味测试 #心理测试 #性格测试 #反派人格测试 #MBTI #准到离谱的测试</div>
+  </section>
+</div>
+
+<div class="toast" id="toast" hidden>已复制到剪贴板</div>
+
+<script>
+const toast = document.getElementById('toast');
+function showToast(msg){
+  toast.textContent = msg;
+  toast.hidden = false;
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toast.hidden = true, 1800);
+}
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const text = document.getElementById(btn.dataset.copy).innerText;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('已复制到剪贴板 ✓');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('已复制到剪贴板 ✓');
+    }
+  });
+});
+</script>
+</body>
+</html>
